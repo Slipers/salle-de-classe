@@ -1,0 +1,47 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}body{width:2048px;height:2048px;position:relative;background:#c9b48a;font-family:'Liberation Sans','DejaVu Sans',sans-serif;color:#1d2a30}
+.a{position:absolute;overflow:hidden}
+#tp{left:0;top:0;width:2048px;height:1152px;background:#f3ecd9;padding:34px 40px}
+#tp h1{font-size:58px;text-align:center;letter-spacing:.5px;margin-bottom:12px;color:#1f3b4d}
+#g{display:grid;grid-template-columns:repeat(18,1fr);grid-auto-rows:92px;gap:5px}
+#g div{border-radius:3px;padding:5px 6px;position:relative;border:1.5px solid #0003}
+#g b{display:block;font-size:40px;line-height:46px;text-align:center;margin-top:8px}#g i{position:absolute;left:6px;top:3px;font-style:normal;font-size:17px}
+#tr{left:0;top:1152px;width:640px;height:896px;background:#f5f0e2}#gr{left:640px;top:1152px;width:640px;height:896px;background:#24566b;color:#f7eedb;padding:30px}
+#gr h1{font-size:46px;text-align:center;margin-bottom:16px}#gr ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+#gr li{background:#f7eedb;color:#24566b;border-radius:5px;text-align:center;height:118px;padding-top:6px;font-size:21px}#gr li b{display:block;font:600 52px/70px 'DejaVu Serif',serif}
+#ck{left:1280px;top:1152px;width:512px;height:512px;background:#fbfaf4}
+#p1{left:1280px;top:1664px;width:384px;height:384px;background:#fdfdf8;padding:16px;font-size:15px}#p1 h2{font-size:23px;margin-bottom:8px}
+#p1 table{border-collapse:collapse;width:100%;font-size:13px}#p1 td,#p1 th{border:1.5px solid #555;height:42px;text-align:center}
+#p2{left:1664px;top:1664px;width:272px;height:384px;background:#fffef6;padding:20px;font-size:15px;line-height:1.5}
+#p3{left:1792px;top:1152px;width:256px;height:512px;background:#f2c94c;padding:22px;font-size:25px;font-weight:700;line-height:1.35}
+</style>
+<div class="a" id="tp"><h1>Classification périodique des éléments</h1><div id="g"></div></div>
+<div class="a" id="tr"></div>
+<div class="a" id="gr"><h1>Alphabet grec</h1><ul></ul></div>
+<div class="a" id="ck"></div>
+<div class="a" id="p1"><h2>Emploi du temps</h2><table></table></div>
+<div class="a" id="p2"><b style="font-size:21px">Matériel à prévoir</b><br><br>– cahier grand format<br>– règle et compas<br>– équerre<br>– calculatrice<br>– trousse complète<br><br><b>Craies : merci de les reposer dans l'auget.</b></div>
+<div class="a" id="p3">Pensez<br>à effacer<br>le tableau<br>en sortant</div>
+<script>{
+const S='H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og'.split(' ');
+const pos=z=>{if(z==1)return[1,1];if(z==2)return[1,18];if(z<=4)return[2,z-2];if(z<=10)return[2,z+8];if(z<=12)return[3,z-10];if(z<=18)return[3,z];if(z<=36)return[4,z-18];if(z<=54)return[5,z-36];
+if(z<=56)return[6,z-54];if(z<=71)return[9,z-54];if(z<=86)return[6,z-68];if(z<=88)return[7,z-86];if(z<=103)return[10,z-86];return[7,z-100]};
+const col=(z,c,r)=>{if(r>8)return r==9?'#e8b7c8':'#d9a6d6';if(z==1)return'#cfe3a8';if(c==1)return'#f2a68f';if(c==2)return'#f6cd8b';if(c==18)return'#b9a9dc';if(c==17)return'#a6d3e8';if([6,7,8,15,16,34].includes(z))return'#cfe3a8';if([5,14,32,33,51,52].includes(z))return'#b5d6b0';if(c>=13)return'#bcd0d8';return'#f2df9a'};
+g.innerHTML=S.map((s,i)=>{const z=i+1,[r,c]=pos(z);return`<div style="grid-area:${r}/${c};background:${col(z,c,r)}"><i>${z}</i><b>${s}</b></div>`}).join('');
+// cercle trigonométrique
+let o='<svg viewBox="0 0 640 896" width="640" height="896" font-family="DejaVu Serif,serif"><text x="320" y="74" font-size="42" font-weight="700" text-anchor="middle" fill="#8c2f1f" font-family="Liberation Sans">Cercle trigonométrique</text><g transform="translate(320,440)">';
+const R=215,A=[[0,'0'],[30,'π/6'],[45,'π/4'],[60,'π/3'],[90,'π/2'],[120,'2π/3'],[135,'3π/4'],[150,'5π/6'],[180,'π'],[210,'−5π/6'],[225,'−3π/4'],[240,'−2π/3'],[270,'−π/2'],[300,'−π/3'],[315,'−π/4'],[330,'−π/6']];
+o+=`<path d="M-290 0H290M0 290V-290" stroke="#1d2a30" stroke-width="3"/>`;
+for(const[a,t]of A){const c=Math.cos(a*Math.PI/180),s=-Math.sin(a*Math.PI/180),k=a%90==0?'#1d2a30':a%45==0?'#2b6f8f':'#c0521f';o+=`<path d="M0 0L${c*R} ${s*R}" stroke="${k}" stroke-width="1.6" stroke-dasharray="6 5"/><circle cx="${c*R}" cy="${s*R}" r="6" fill="${k}"/><text x="${c*(R+44)+(a==270?44:a==90?30:0)}" y="${s*(R+34)+8-(a%180?0:16)}" font-size="24" text-anchor="middle" fill="${k}">${t}</text>`}
+o+=`<circle r="${R}" fill="none" stroke="#8c2f1f" stroke-width="5"/></g><g font-size="27" text-anchor="middle" fill="#1d2a30"><text x="320" y="790">cos² x + sin² x = 1</text><text x="320" y="832">cos(a + b) = cos a cos b − sin a sin b</text><text x="320" y="872">sin(a + b) = sin a cos b + cos a sin b</text></g></svg>`;
+tr.innerHTML=o;
+const G='Αα alpha,Ββ bêta,Γγ gamma,Δδ delta,Εε epsilon,Ζζ zêta,Ηη êta,Θθ thêta,Ιι iota,Κκ kappa,Λλ lambda,Μμ mu,Νν nu,Ξξ xi,Οο omicron,Ππ pi,Ρρ rhô,Σσ sigma,Ττ tau,Υυ upsilon,Φφ phi,Χχ chi,Ψψ psi,Ωω oméga'.split(',');
+document.querySelector('#gr ul').innerHTML=G.map(x=>{const[a,b]=x.split(' ');return`<li><b>${a}</b>${b}</li>`}).join('');
+let k='<svg viewBox="-256 -256 512 512" width="512" height="512">';
+for(let i=0;i<60;i++)k+=`<path d="M0 -236V${i%5?-224:-206}" stroke="#15181a" stroke-width="${i%5?4:11}" transform="rotate(${i*6})"/>`;
+for(let i=1;i<13;i++)k+=`<text x="${Math.sin(i*Math.PI/6)*168}" y="${-Math.cos(i*Math.PI/6)*168+19}" font-size="54" font-weight="600" text-anchor="middle" fill="#15181a" font-family="Liberation Sans">${i}</text>`;
+ck.innerHTML=k+'</svg>';
+const J=['','Lun','Mar','Mer','Jeu','Ven'],T=[['8 h','Maths','Phys.','Maths','Angl.','Maths'],['9 h','Maths','Phys.','Fr.','Maths','Info'],['10 h','Angl.','Maths','Maths','Phys.','Phys.'],['11 h','Fr.','Info','','Maths','Fr.'],['14 h','Phys.','TP','','TP','Maths'],['15 h','EPS','TP','','TP','']];
+const C={Maths:'#cfe0f3','Phys.':'#f6d9b8','TP':'#f6d9b8','Angl.':'#dcebc9','Fr.':'#f3cfd3',Info:'#e2d5ee',EPS:'#f4eab0'};
+document.querySelector('#p1 table').innerHTML='<tr>'+J.map(x=>`<th>${x}</th>`).join('')+'</tr>'+T.map(r=>'<tr>'+r.map(x=>`<td style="background:${C[x]||''}">${x}</td>`).join('')+'</tr>').join('');
+}</script>
